@@ -280,7 +280,7 @@
 
   /* ---------- Glass heart: fetched once the opening has finished; the still picture stays if anything goes wrong ---------- */
   addEventListener('load', () => setTimeout(() => {
-    const start = () => import('./heart.js').then(m => m.mount($('#heart'), theme)).catch(() => {});
+    const start = () => import('./heart.js?v=64f48096').then(m => m.mount($('#heart'), theme)).catch(() => {});
     if ('requestIdleCallback' in window) requestIdleCallback(start); else start();
   }, 1200));
 })();
