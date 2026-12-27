@@ -168,6 +168,20 @@
   button.addEventListener('click', () => setMenu(!open));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { setMenu(false); button.focus(); } });
 
+  /* Light lines over dark sections: watch which one is passing behind the middle of the button */
+  let behindButton = null;
+  const watchTone = () => {
+    behindButton?.disconnect();
+    const y = Math.round(button.offsetTop + button.offsetHeight / 2), over = new Set();
+    behindButton = new IntersectionObserver(list => {
+      list.forEach(({ target, isIntersecting }) => over[isIntersecting ? 'add' : 'delete'](target));
+      button.classList.toggle('is-on-dark', over.size > 0);
+    }, { rootMargin: `${-y}px 0px ${y + 1 - innerHeight}px 0px` });
+    $$('[data-dark]').forEach(el => behindButton.observe(el));
+  };
+  watchTone();
+  addEventListener('resize', watchTone);
+
   /* Going to a section: jump there behind the menu, add it to the browser's history, and move the keyboard with it */
   const goTo = (hash, behavior) => {
     const section = $(hash);

@@ -86,10 +86,10 @@ a, button, label { touch-action: manipulation; }
   display: flex; align-items: center; min-height: 3.25rem;
   font-weight: 800; font-size: clamp(1.375rem, 2.2vw, 2.25rem); text-decoration: none;
 }
-/* The button stays on screen all the way down. Its paper backing is invisible over the opening and keeps it readable elsewhere. */
+/* The button stays on screen all the way down. It has no backing: its lines turn light over the dark sections (see site.js). */
 .menu-button {
   position: fixed; z-index: 2; top: max(.75rem, env(safe-area-inset-top, 0px)); right: var(--corner-end);
-  width: 3.5rem; height: 3.25rem; padding: 0; border: 0; background: var(--paper); color: var(--ink);
+  width: 3.5rem; height: 3.25rem; padding: 0; border: 0; background: none; color: var(--ink);
   transition: color .2s;
 }
 .menu-button i {
@@ -101,7 +101,8 @@ a, button, label { touch-action: manipulation; }
 .menu-button:active i:nth-child(1) { transform: translate3d(0, -6px, 0); }
 .menu-button:active i:nth-child(2) { transform: scaleX(.6); }
 .menu-button:active i:nth-child(3) { transform: translate3d(0, 6px, 0); }
-.menu-on .menu-button { background: none; will-change: transform; }
+.menu-button.is-on-dark { color: var(--paper); }
+.menu-on .menu-button { color: var(--ink); will-change: transform; }
 .menu-on .menu-button i { transition: none; will-change: transform; }
 .menu-button.is-pulling i { box-shadow: 0 0 0 2px var(--paper); }
 .menu { position: fixed; inset: 0; overflow: hidden; visibility: hidden; }
@@ -329,7 +330,9 @@ h1 span { display: block; }
   .album .button:hover, .slide .button:hover { background: var(--paper); color: var(--ink); }
   .podcast .button:hover { background: var(--ink); }
   .ep .button:hover { background: var(--accent); }
-  .menu-button:hover { color: var(--accent); }
+  .menu-button:hover, .menu-on .menu-button:hover { color: var(--accent); }
+  .menu-button.is-on-dark:hover { color: var(--wall); }
+  .menu-on .menu-button.is-on-dark:hover { color: var(--accent); }
   .menu-button:hover i:nth-child(1) { transform: translate3d(0, -11px, 0); }
   .menu-button:hover i:nth-child(2) { transform: translate3d(18%, 0, 0) scaleX(.64); }
   .menu-button:hover i:nth-child(3) { transform: translate3d(0, 11px, 0); }
